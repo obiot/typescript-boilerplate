@@ -9,7 +9,7 @@ Built with:
 - [melonJS](https://github.com/melonjs/melonJS) — lightweight HTML5 game engine
 - [TypeScript](https://www.typescriptlang.org) — type-safe JavaScript
 - [Vite](https://vitejs.dev) — fast dev server and bundler
-- melonJS [debug plugin](https://github.com/melonjs/melonJS/tree/master/packages/debug-plugin) — auto-loaded in development mode
+- melonJS [debug plugin](https://www.npmjs.com/package/@melonjs/debug-plugin) — auto-loaded in development mode
 
 ## Prerequisites
 
@@ -82,7 +82,7 @@ This boilerplate works with plain JavaScript too. Just rename `.ts` files to `.j
 
 ## Debug Plugin
 
-The boilerplate includes the melonJS [debug plugin](https://github.com/melonjs/melonJS/tree/master/packages/debug-plugin), which is automatically loaded in development mode.
+The boilerplate includes the melonJS [debug plugin](https://www.npmjs.com/package/@melonjs/debug-plugin), which is automatically loaded in development mode.
 
 The debug panel is hidden by default and can be toggled with the **S** key.
 
