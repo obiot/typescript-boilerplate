@@ -6,10 +6,10 @@
 A simple TypeScript + Vite boilerplate to create games with [melonJS](https://github.com/melonjs/melonJS).
 
 Built with:
-- [melonJS 2](https://github.com/melonjs/melonJS) — lightweight HTML5 game engine
+- [melonJS](https://github.com/melonjs/melonJS) — lightweight HTML5 game engine
 - [TypeScript](https://www.typescriptlang.org) — type-safe JavaScript
 - [Vite](https://vitejs.dev) — fast dev server and bundler
-- melonJS [debug plugin](https://github.com/melonjs/debug-plugin) — auto-loaded in development mode
+- melonJS [debug plugin](https://github.com/melonjs/melonJS/tree/master/packages/debug-plugin) — auto-loaded in development mode
 
 ## Prerequisites
 
@@ -27,7 +27,38 @@ If everything goes well, you should see this:
 
 ![boilerplate-helloworld](https://user-images.githubusercontent.com/4033090/134762171-6e1fac3d-8b41-4665-890b-daa217ba61dc.png)
 
-## Folder structure
+## How It Works
+
+The entry point (`src/index.ts`) creates a new `Application` — the recommended way to start a melonJS game:
+
+```typescript
+import { Application, audio, loader, state, plugin, pool } from "melonjs";
+
+const app = new Application(1218, 562, {
+    parent: "screen",
+    scale: "auto",
+});
+```
+
+Game screens extend `Stage` and receive the `app` instance:
+
+```typescript
+import { type Application, Stage, ColorLayer, BitmapText } from "melonjs";
+
+class PlayScreen extends Stage {
+    onResetEvent(app: Application) {
+        app.world.addChild(new ColorLayer("background", "#202020"));
+        app.world.addChild(new BitmapText(app.viewport.width / 2, app.viewport.height / 2, {
+            font: "PressStart2P",
+            size: 4.0,
+            textAlign: "center",
+            text: "Hello World!",
+        }));
+    }
+}
+```
+
+## Folder Structure
 
 ```
 src/
@@ -51,16 +82,16 @@ This boilerplate works with plain JavaScript too. Just rename `.ts` files to `.j
 
 ## Debug Plugin
 
-The boilerplate includes the melonJS [debug plugin](https://github.com/melonjs/debug-plugin), which is automatically loaded in development mode.
+The boilerplate includes the melonJS [debug plugin](https://github.com/melonjs/melonJS/tree/master/packages/debug-plugin), which is automatically loaded in development mode.
 
-The debug panel is hidden by default and can be toggled with the **S** key. See the [plugin docs](https://github.com/melonjs/debug-plugin/blob/main/README.md) for details.
+The debug panel is hidden by default and can be toggled with the **S** key.
 
 ## Need Help?
 
 - [Discord](https://discord.gg/aur7JMk) — chat with the community
-- [Forum](https://melonjs.discourse.group) — ask questions
-- [API Docs](https://melonjs.github.io/melonJS/) — full API reference
-- [Wiki](https://github.com/melonjs/melonJS/wiki) — tutorials and guides
+- [Wiki](https://github.com/melonjs/melonJS/wiki) — tutorials, guides, and FAQ
+- [API Documentation](https://melonjs.github.io/melonJS/docs/) — full API reference
+- [Examples](https://melonjs.github.io/melonJS/examples/) — interactive demos
 
 ## Credits
 
